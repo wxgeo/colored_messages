@@ -1,6 +1,6 @@
 [project]
 name = "colored-messages"
-version = "0.1.0"
+version = "0.1.1"
 description = "Minimal, dependency-free helpers for color-formatted terminal messages"
 readme = "README.md"
 license = { text = "MIT" }
