@@ -48,6 +48,7 @@ Notes
 
 import sys
 from enum import IntEnum
+from typing import Any
 
 
 class TermColors(IntEnum):
@@ -105,7 +106,8 @@ def bold(to_print: object) -> str:
     >>> bold(42)
     '\\x1b[1m42\\x1b[22m'
     """
-    # Warning: to disable bold, use 22, not 21 (as wrongly documented in many websites...)\n    # nor 0 (it would reset color too)
+    # Warning: to disable bold, use 22, not 21 (as wrongly documented in many websites...)
+    # nor 0 (it would reset color too)
     return f"\033[1m{to_print}\033[22m"
 
 
@@ -209,7 +211,7 @@ def blue(to_print: object, bold: bool = False) -> str:
     return term_color(to_print, color=TermColors.BLUE, bold=bold)
 
 
-def custom_print(msg: str, color: TermColors, title: str, bold: bool = False, **kw) -> None:
+def custom_print(msg: str, color: TermColors, title: str, bold: bool = False, **kw: Any) -> None:
     """Print *msg* with a colored ``[title]`` prefix.
 
     The tag is formatted as ``[title]`` where both brackets and the title
